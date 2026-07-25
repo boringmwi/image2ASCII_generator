@@ -1,9 +1,25 @@
 #include <iostream>
+#include <string>
+#include <opencv2/opencv.hpp>
 using namespace std;
+using namespace cv;
 
 int main() {
 
+  const string DENSITY = 'Ñ@#W$9876543210?!abc;:+=-,._   ';
 
+  //reads the image
+  Mat image = imread("Enter the file address of your image:", IMREAD_GRAYSCALE);
+
+  //error handling
+  if (image.empty()) {
+    cout << "File not found" << endl;
+
+    cin.get();  //waits for any key press
+    return -1;
+  }
+
+  
 
   return 0;
 }
